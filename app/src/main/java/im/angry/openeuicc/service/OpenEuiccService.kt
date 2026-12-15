@@ -14,6 +14,7 @@ import android.telephony.UiccAccessRule
 import android.telephony.UiccSlotMapping
 import android.telephony.euicc.DownloadableSubscription
 import android.telephony.euicc.EuiccInfo
+import android.telephony.euicc.EuiccManager
 import android.util.Log
 import im.angry.openeuicc.core.EuiccChannel
 import im.angry.openeuicc.core.EuiccChannelManager
@@ -84,7 +85,7 @@ class OpenEuiccService : EuiccService(), OpenEuiccContextMarker {
     private fun shouldIgnoreSlot(physicalSlotId: Int) =
         if (hasInternalEuicc) {
             // For devices with an internal eUICC slot, ignore any removable UICC
-            telephonyManager.uiccCardsInfoCompat.find { it.physicalSlotIndex == physicalSlotId }!!.isRemovable
+            telephonyManager.uiccCardsInfoCompat.find { it.physicalSlotIndex == physicalSlotId }?.isRemovable != false
         } else {
             // Otherwise, we can report at least one removable eUICC to the system without confusing
             // it too much.
@@ -784,5 +785,28 @@ class OpenEuiccService : EuiccService(), OpenEuiccContextMarker {
     override fun onRetainSubscriptionsForFactoryReset(slotId: Int): Int {
         // No-op -- we do not care
         return RESULT_FIRST_USER
+    }
+
+    override fun onGetAvailableMemoryInBytes(slotId: Int): Long = withEuiccChannelManager {
+        Log.i(TAG, "onGetAvailableMemoryInBytes slotId=$slotId")
+        if (slotId < 0 || shouldIgnoreSlot(slotId)) {
+            Log.i(TAG, "ignoring slot $slotId")
+            return@withEuiccChannelManager EuiccManager.EUICC_MEMORY_FIELD_UNAVAILABLE
+        }
+
+        val portId = euiccChannelManager.findFirstAvailablePort(slotId)
+        if (portId < 0) {
+            return@withEuiccChannelManager EuiccManager.EUICC_MEMORY_FIELD_UNAVAILABLE
+        }
+
+        try {
+            euiccChannelManager.withEuiccChannel(slotId, portId, seId) { channel ->
+                channel.lpa.euiccInfo2?.freeNvram?.toLong()
+                    ?: EuiccManager.EUICC_MEMORY_FIELD_UNAVAILABLE
+            }
+        } catch (e: Exception) {
+            Log.w(TAG, "onGetAvailableMemoryInBytes failed for slotId=$slotId", e)
+            EuiccManager.EUICC_MEMORY_FIELD_UNAVAILABLE
+        }
     }
 }
