@@ -1,7 +1,7 @@
 # This is a fork!
 # Because it can be modified and used at will.
 
-<img src="https://github.com/526awd/OpenEUICC/media/branch/main/art/OpenEUICCBG.svg" width="512" height="300">
+<img src="https://raw.githubusercontent.com/526awd/OpenEUICC/refs/heads/custom/art/OpenEUICCBG.svg" width="512" height="300">
 
 A fully free and open-source Local Profile Assistant implementation for Android devices.
 
