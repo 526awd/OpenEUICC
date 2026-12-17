@@ -1,7 +1,7 @@
-This is a fork!
+# This is a fork!
+# Because it can be modified and used at will.
 
-
-<img src="https://gitea.angry.im/PeterCxy/OpenEUICC/media/branch/master/art/OpenEUICCBG.svg" width="512" height="300">
+<img src="https://github.com/526awd/OpenEUICC/media/branch/main/art/OpenEUICCBG.svg" width="512" height="300">
 
 A fully free and open-source Local Profile Assistant implementation for Android devices.
 
@@ -19,10 +19,13 @@ There are two variants of this project, OpenEUICC and [EasyEUICC](https://easyeu
 | USB Readers                   |            Supported            |      Supported      |
 | Requires allowlisting by eSIM |               No                |  Yes -- except USB  |
 | System Integration            |          Partial [^2]           |         No          |
-| Minimum Android Version       |      Android 11 or higher       | Android 9 or higher |
+| Minimum Android Version       |      Android 11 or higher [^3]  | Android 9 or higher |
 
 [^1]: Also known as "Removable eSIM"
 [^2]: Carrier Partner API unimplemented yet
+[^3]: I still don't understand why they did this.
+
+The following links may also lead to the original author:
 
 Some side notes:
 
@@ -127,11 +130,7 @@ There are two ways to include OpenEUICC in your AOSP-based system image:
   A: No. For EasyEUICC to work, the eSIM chip MUST proactively grant access via its ARA-M field.
 
 - Q: Removable eSIMs? Are they a joke? \
-  A: No, even though the name "removable embedded SIM" can sound like an oxymoron. In fact, there can be many advantages
-  to these chips compared to fully embedded ones. For example, the ability to transfer eSIM profiles without carrier
-  support or approval, or the ability to use eSIM on devices that do not and may never get the support, such as Wi-Fi
-  hotspots.
-
+  A: No, despite the seemingly contradictory name "removable embedded SIM," this type of chip can actually offer several advantages over fully embedded chips. For example, it allows for the transfer of eSIM profiles without paying carrier fees for support or approval, or enabling the use of eSIMs on devices that don't support or may never support them (such as Wi-Fi hotspots). It even allows for special methods to switch SIM cards or download configurations via system settings on Android-based eSIM-unsupported phones.
 # Copyright
 
 Everything except `libs/lpac-jni` and `art/`:
@@ -171,5 +170,5 @@ You should have received a copy of the GNU Lesser General Public
 License along with this library; if not, write to the Free Software
 Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
 ```
-
+ Thanks to PeterCxy/OpenEUICC(https://gitea.angry.im/PeterCxy/OpenEUICC) for the code.
 `art/`: Courtesy of [Aikoyori](https://github.com/Aikoyori), CC NC-SA 4.0.
